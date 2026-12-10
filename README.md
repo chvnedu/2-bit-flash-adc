@@ -21,6 +21,10 @@ A 2-bit flash analog-to-digital converter built for EECE 315 (Electronics I) at 
 
 Thresholds above are the nominal design values. Measured switching thresholds were not precisely recorded on the bench.
 
+## My contribution
+
+This was a team project (team of 3). My contribution was the LTspice simulation work — the comparator, comparator-bank, encoder, and full-design schematics in [`ltspice/`](ltspice/) — and debugging the physical board on the bench alongside my teammates until the LEDs cycled through all four codes correctly.
+
 ## Bench verification
 
 Built and verified on the bench on Dec 7, 2026.
