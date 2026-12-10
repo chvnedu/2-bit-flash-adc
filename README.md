@@ -59,6 +59,24 @@ Built and verified on the bench on Dec 7, 2026.
 - Confirmed the two LEDs cycled through all four codes: 00, 01, 10, 11.
 - Measured output-high levels of approximately 2.96 V (Q0) and 3.13 V (Q1). Supplies were 5 V for the reference divider and ±6 V for the comparators (Keysight E36312A).
 
+### Bench photos
+
+![Oscilloscope capture: Q0 toggling twice and Q1 once against the 0-4 V ramp](docs/scope-q0-q1-ramp.jpg)
+
+*Oscilloscope (Keysight MSO-X 3014T): Q0 toggles twice per ramp, Q1 once, as the 0–4 V input sweeps. Max readings: Q0 ~2.96 V, Q1 ~3.13 V, ramp peak 3.88 V.*
+
+![Breadboard build with both output LEDs lit](docs/breadboard-leds.jpg)
+
+*Breadboard build: resistor ladder and LM741 comparators, diode encoder, and the two output LEDs lit.*
+
+![Waveform generator set to a 4.000 Vpp ramp with 2.000 V offset](docs/waveform-generator-ramp.jpg)
+
+*Input ramp (Keysight 33500B): 4.000 Vpp + 2.000 V offset, sweeping 0–4 V.*
+
+![Power supply showing the 5 V reference and +/-6 V comparator rails](docs/power-supply-rails.jpg)
+
+*Supplies (Keysight E36312A): 5 V for the reference divider, ±6 V for the comparators.*
+
 ## LTspice simulations
 
 ![Comparator bank schematic with 1.25, 2.50, and 3.75 V ladder taps](docs/comparator-bank.png)
@@ -71,11 +89,15 @@ Built and verified on the bench on Dec 7, 2026.
 
 ![Diode encoder schematic with NPN NOT stage](docs/encoder.png)
 
-*Diode encoder in the original simulation (R8 = 10 kΩ; as-built schematic files use 1.5 kΩ): NPN NOT stage (2N4401 on the board), AND, and OR stages producing Q0 and Q1.*
+*Diode encoder, as built (R8 = 1.5 kΩ, changed from 10 kΩ in the original simulation): NPN NOT stage (2N4401 on the board), AND, and OR stages producing Q0 and Q1.*
 
-![Encoder outputs Q0 and Q1 across a 0-5 V DC sweep](docs/encoder-outputs.png)
+![Encoder outputs Q0 and Q1 across a 0-5 V DC sweep, original 10 kΩ R8](docs/encoder-outputs.png)
 
-*Q0 and Q1 across a 0–5 V DC sweep in the original simulation. Q0's middle code sits lower than Q1 — the level problem fixed on the bench with the 1.5 kΩ resistor.*
+*Before — original simulation, R8 = 10 kΩ: Q0's middle code (1.25–2.50 V) sits at ~2.2 V, well below Q1's ~4.4 V. On the bench this level was too low to light the LED.*
+
+![Encoder outputs Q0 and Q1 across a 0-5 V DC sweep, as-built 1.5 kΩ R8](docs/encoder-outputs-1p5k.png)
+
+*After — as-built simulation, R8 = 1.5 kΩ: Q0's middle code rises to ~3.9 V, in line with the D3 path and Q1 at ~4.4 V. Same fix that made the board work.*
 
 ![Single LM741 comparator schematic](docs/comparator.png)
 
