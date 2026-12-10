@@ -1,0 +1,48 @@
+# 2-Bit Flash ADC
+
+**LTspice · LM741 comparators · resistor ladder · diode encoder · bench verified**
+
+A 2-bit flash analog-to-digital converter built for EECE 315 (Electronics I) at Binghamton University, team of 3. The design converts a 0–4 V analog input into a 2-bit binary code (00, 01, 10, 11) displayed on two LEDs.
+
+## Design
+
+- Divided a 5 V reference with four 10 kΩ resistors to set nominal thresholds at 1.25 V, 2.50 V, and 3.75 V.
+- Compared the input against each threshold with three LM741 comparators on ±6 V supplies, producing thermometer outputs D1, D2, and D3.
+- Encoded the thermometer code into binary with discrete diode logic (1N4148):
+  - Q0 = (D1 AND NOT D2) OR D3
+  - Q1 = D2 OR D3
+
+| Input range | D3 D2 D1 | Q1 Q0 |
+| --- | --- | --- |
+| Below 1.25 V | 0 0 0 | 0 0 |
+| 1.25–2.50 V | 0 0 1 | 0 1 |
+| 2.50–3.75 V | 0 1 1 | 1 0 |
+| Above 3.75 V | 1 1 1 | 1 1 |
+
+Thresholds above are the nominal design values. Measured switching thresholds were not precisely recorded on the bench.
+
+## Bench verification
+
+Built and verified on the bench on Dec 7, 2026.
+
+- Swept the input with a 0–4 V ramp (Keysight 33500B, 4.000 Vpp + 2.000 V offset, ramp peak 3.88 V).
+- Observed Q0 toggling twice per ramp and Q1 toggling once on the oscilloscope (Keysight MSO-X 3014T), as expected for a 2-bit code.
+- Confirmed the two LEDs cycled through all four codes: 00, 01, 10, 11.
+- Measured output-high levels of approximately 2.96 V (Q0) and 3.13 V (Q1). Supplies were 5 V for the reference divider and ±6 V for the comparators (Keysight E36312A).
+
+## LTspice simulations
+
+All schematics are in [`ltspice/`](ltspice/). Keep `lm741.lib` in the same folder as the schematics — each schematic includes it with `.include LM741.lib`.
+
+- [`Full_Design.asc`](ltspice/Full_Design.asc) — complete ADC: resistor ladder, three comparators, and diode encoder, with Q0/Q1 outputs.
+- [`ComparatorsThrice.asc`](ltspice/ComparatorsThrice.asc) — resistor ladder and three-comparator bank, with the 1.25 / 2.50 / 3.75 V taps labeled. Includes a DC sweep (`.dc V2 0 5 0.01`).
+- [`Comparator.asc`](ltspice/Comparator.asc) — single LM741 comparator test with a sine input.
+- [`Binary_Encoder_Design.asc`](ltspice/Binary_Encoder_Design.asc) — diode encoder alone, Q0/Q1 from D1/D2/D3.
+- [`lm741.lib`](ltspice/lm741.lib) — LM741 model used by the schematics.
+
+Open a schematic in LTspice and run it as saved. The comparator-bank and encoder schematics use a DC sweep of the input; the single-comparator and full-design schematics use a sine / transient setup as saved in the file.
+
+## Links
+
+- [GitHub profile](https://github.com/chvnedu)
+- [LinkedIn](https://www.linkedin.com/in/chinedusemmanuel)
