@@ -40,7 +40,11 @@ flowchart LR
 
 ## My contribution
 
-This was a team project (team of 3). My contribution was the LTspice simulation work — the comparator, comparator-bank, encoder, and full-design schematics in [`ltspice/`](ltspice/) — and debugging the physical board on the bench alongside my teammates until the LEDs cycled through all four codes correctly.
+This was a team project (team of 3). My contribution was the LTspice simulation work — all four schematics in [`ltspice/`](ltspice/) (comparator, comparator bank, encoder, and full design) are mine — and debugging the physical board on the bench alongside my teammates.
+
+The main board issue was in the encoder's NOT and AND diode logic: its output voltage was too low to light the LED. We fixed it by using a 1.5 kΩ resistor there, which brought that path's voltage in line with the D3 path into the final OR stage — the stage that ORs D1 AND NOT D2 with D3 to produce Q0. After that change, the LEDs lit correctly and cycled through all four codes.
+
+In simulation, the comparators switched at the nominal 1.25 V, 2.50 V, and 3.75 V thresholds. I did not precisely verify the bench switching voltages against the simulation; the bench check confirmed the code sequence and output levels described below.
 
 ## Bench verification
 
