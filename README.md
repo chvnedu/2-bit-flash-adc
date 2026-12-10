@@ -4,11 +4,15 @@
 
 A 2-bit flash analog-to-digital converter built for EECE 315 (Electronics I) at Binghamton University, team of 3. The design converts a 0–4 V analog input into a 2-bit binary code (00, 01, 10, 11) displayed on two LEDs.
 
+![Full LTspice schematic: resistor ladder, three LM741 comparators, and diode encoder](docs/full-design.png)
+
+*Full design in LTspice. Screenshots show the original simulation, with encoder resistor R8 at 10 kΩ; the physical board used 1.5 kΩ there — see My contribution below.*
+
 ## Design
 
 - Divided a 5 V reference with four 10 kΩ resistors to set nominal thresholds at 1.25 V, 2.50 V, and 3.75 V.
 - Compared the input against each threshold with three LM741 comparators on ±6 V supplies, producing thermometer outputs D1, D2, and D3.
-- Encoded the thermometer code into binary with discrete diode logic (1N4148):
+- Encoded the thermometer code into binary with discrete diode logic (1N4148), with the NOT stage built around a 2N4401 NPN transistor on the physical board (generic NPN in simulation):
   - Q0 = (D1 AND NOT D2) OR D3
   - Q1 = D2 OR D3
 
@@ -56,6 +60,30 @@ Built and verified on the bench on Dec 7, 2026.
 - Measured output-high levels of approximately 2.96 V (Q0) and 3.13 V (Q1). Supplies were 5 V for the reference divider and ±6 V for the comparators (Keysight E36312A).
 
 ## LTspice simulations
+
+![Comparator bank schematic with 1.25, 2.50, and 3.75 V ladder taps](docs/comparator-bank.png)
+
+*Resistor ladder and three-comparator bank. Ladder current 125 µA.*
+
+![Thermometer outputs D1, D2, and D3 switching at 1.25, 2.50, and 3.75 V in a DC sweep](docs/thermometer-outputs.png)
+
+*DC sweep of Vin: D1, D2, and D3 switch at 1.25 V, 2.50 V, and 3.75 V.*
+
+![Diode encoder schematic with NPN NOT stage](docs/encoder.png)
+
+*Diode encoder: NPN NOT stage (2N4401 on the board), AND, and OR stages producing Q0 and Q1.*
+
+![Encoder outputs Q0 and Q1 across a 0-5 V DC sweep](docs/encoder-outputs.png)
+
+*Q0 and Q1 across a 0–5 V DC sweep in the original simulation. Q0's middle code sits lower than Q1 — the level problem fixed on the bench with the 1.5 kΩ resistor.*
+
+![Single LM741 comparator schematic](docs/comparator.png)
+
+*Single-comparator test: 2 V reference, sine input.*
+
+![Comparator output switching as the sine input crosses the 2 V reference](docs/comparator-waveform.png)
+
+*Comparator output switching as the sine input crosses the reference.*
 
 All schematics are in [`ltspice/`](ltspice/). Keep `lm741.lib` in the same folder as the schematics — each schematic includes it with `.include LM741.lib`.
 
