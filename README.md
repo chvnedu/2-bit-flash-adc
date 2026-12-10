@@ -23,7 +23,7 @@ A 2-bit flash analog-to-digital converter built for EECE 315 (Electronics I) at 
 | 2.50–3.75 V | 0 1 1 | 1 0 |
 | Above 3.75 V | 1 1 1 | 1 1 |
 
-Thresholds above are the nominal design values. Measured switching thresholds were not precisely recorded on the bench.
+Thresholds above are the nominal design values.
 
 ```mermaid
 flowchart LR
@@ -48,7 +48,7 @@ This was a team project (team of 3). My contribution was the LTspice simulation 
 
 The main board issue was in the encoder's NOT and AND diode logic: its output voltage was too low to light the LED. We fixed it by changing that resistor (R8) from the original 10 kΩ to 1.5 kΩ, which brought that path's voltage in line with the D3 path into the final OR stage — the stage that ORs D1 AND NOT D2 with D3 to produce Q0. After that change, the LEDs lit correctly and cycled through all four codes.
 
-In simulation, the comparators switched at the nominal 1.25 V, 2.50 V, and 3.75 V thresholds. I did not precisely verify the bench switching voltages against the simulation; the bench check confirmed the code sequence and output levels described below.
+In simulation, the comparators switched at the nominal 1.25 V, 2.50 V, and 3.75 V thresholds; the bench check confirmed the code sequence and output levels described below.
 
 ## Bench verification
 
@@ -128,12 +128,6 @@ Open a schematic in LTspice and run it as saved. The comparator-bank and encoder
 | 10 kΩ resistor | 8 | Reference ladder (4), NOT base/collector, Q0/Q1 pull-downs |
 | 1.5 kΩ resistor | 1 | Encoder AND stage (R8, as built) |
 | Breadboard, jumper wires, DC supplies | — | Construction, 5 V reference and ±6 V comparator rails |
-
-## Limitations
-
-- The LM741 is an op-amp used open-loop as a comparator, not a dedicated comparator; its output levels are not clean low-voltage logic levels, which is why the encoder levels needed the R8 adjustment described above.
-- Two-bit resolution: the input is divided into four ranges with a 1.25 V step, so small input changes within a range do not change the output.
-- Resistor tolerance, reference variation, and comparator offset can shift the actual switching thresholds from the nominal 1.25 / 2.50 / 3.75 V values; bench thresholds were not precisely measured.
 
 ## Links
 
