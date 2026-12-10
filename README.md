@@ -21,6 +21,23 @@ A 2-bit flash analog-to-digital converter built for EECE 315 (Electronics I) at 
 
 Thresholds above are the nominal design values. Measured switching thresholds were not precisely recorded on the bench.
 
+```mermaid
+flowchart LR
+    VIN["Vin<br/>0-4 V ramp"] --> C1["LM741<br/>vs 1.25 V"]
+    VIN --> C2["LM741<br/>vs 2.50 V"]
+    VIN --> C3["LM741<br/>vs 3.75 V"]
+    REF["5 V / 4x 10k ladder"] -.-> C1
+    REF -.-> C2
+    REF -.-> C3
+    C1 --> D1["D1"]
+    C2 --> D2["D2"]
+    C3 --> D3["D3"]
+    D1 --> ENC["Diode encoder<br/>Q0=(D1 AND NOT D2) OR D3<br/>Q1=D2 OR D3"]
+    D2 --> ENC
+    D3 --> ENC
+    ENC --> Q["Q1 Q0<br/>2 LEDs"]
+```
+
 ## My contribution
 
 This was a team project (team of 3). My contribution was the LTspice simulation work — the comparator, comparator-bank, encoder, and full-design schematics in [`ltspice/`](ltspice/) — and debugging the physical board on the bench alongside my teammates until the LEDs cycled through all four codes correctly.
