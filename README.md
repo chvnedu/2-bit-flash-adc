@@ -6,7 +6,7 @@ A 2-bit flash analog-to-digital converter built for EECE 315 (Electronics I) at 
 
 ![Full LTspice schematic: resistor ladder, three LM741 comparators, and diode encoder](docs/full-design.png)
 
-*Full design in LTspice. Screenshots show the original simulation, with encoder resistor R8 at 10 kΩ; the physical board used 1.5 kΩ there — see My contribution below.*
+*Full design in LTspice, as built: encoder resistor R8 is 1.5 kΩ. It started at 10 kΩ in the original simulation — see My contribution below.*
 
 ## Design
 
@@ -46,7 +46,7 @@ flowchart LR
 
 This was a team project (team of 3). My contribution was the LTspice simulation work — all four schematics in [`ltspice/`](ltspice/) (comparator, comparator bank, encoder, and full design) are mine — and debugging the physical board on the bench alongside my teammates.
 
-The main board issue was in the encoder's NOT and AND diode logic: its output voltage was too low to light the LED. We fixed it by using a 1.5 kΩ resistor there, which brought that path's voltage in line with the D3 path into the final OR stage — the stage that ORs D1 AND NOT D2 with D3 to produce Q0. After that change, the LEDs lit correctly and cycled through all four codes.
+The main board issue was in the encoder's NOT and AND diode logic: its output voltage was too low to light the LED. We fixed it by changing that resistor (R8) from the original 10 kΩ to 1.5 kΩ, which brought that path's voltage in line with the D3 path into the final OR stage — the stage that ORs D1 AND NOT D2 with D3 to produce Q0. After that change, the LEDs lit correctly and cycled through all four codes.
 
 In simulation, the comparators switched at the nominal 1.25 V, 2.50 V, and 3.75 V thresholds. I did not precisely verify the bench switching voltages against the simulation; the bench check confirmed the code sequence and output levels described below.
 
@@ -71,7 +71,7 @@ Built and verified on the bench on Dec 7, 2026.
 
 ![Diode encoder schematic with NPN NOT stage](docs/encoder.png)
 
-*Diode encoder: NPN NOT stage (2N4401 on the board), AND, and OR stages producing Q0 and Q1.*
+*Diode encoder in the original simulation (R8 = 10 kΩ; as-built schematic files use 1.5 kΩ): NPN NOT stage (2N4401 on the board), AND, and OR stages producing Q0 and Q1.*
 
 ![Encoder outputs Q0 and Q1 across a 0-5 V DC sweep](docs/encoder-outputs.png)
 
@@ -94,6 +94,24 @@ All schematics are in [`ltspice/`](ltspice/). Keep `lm741.lib` in the same folde
 - [`lm741.lib`](ltspice/lm741.lib) — LM741 model used by the schematics.
 
 Open a schematic in LTspice and run it as saved. The comparator-bank and encoder schematics use a DC sweep of the input; the single-comparator and full-design schematics use a sine / transient setup as saved in the file.
+
+## Bill of materials
+
+| Component | Quantity | Purpose |
+| --- | --- | --- |
+| LM741 op-amp | 3 | Comparators |
+| 1N4148 diode | 6 | AND / OR encoder logic |
+| 2N4401 NPN transistor | 1 | NOT stage |
+| LED | 2 | Q1 / Q0 display |
+| 10 kΩ resistor | 8 | Reference ladder (4), NOT base/collector, Q0/Q1 pull-downs |
+| 1.5 kΩ resistor | 1 | Encoder AND stage (R8, as built) |
+| Breadboard, jumper wires, DC supplies | — | Construction, 5 V reference and ±6 V comparator rails |
+
+## Limitations
+
+- The LM741 is an op-amp used open-loop as a comparator, not a dedicated comparator; its output levels are not clean low-voltage logic levels, which is why the encoder levels needed the R8 adjustment described above.
+- Two-bit resolution: the input is divided into four ranges with a 1.25 V step, so small input changes within a range do not change the output.
+- Resistor tolerance, reference variation, and comparator offset can shift the actual switching thresholds from the nominal 1.25 / 2.50 / 3.75 V values; bench thresholds were not precisely measured.
 
 ## Links
 
